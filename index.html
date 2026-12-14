@@ -13,7 +13,11 @@
     header p { margin:0 0 16px; color:#dbeafe; font-size:0.95rem; }
     .acciones { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
     .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 16px; border-radius:10px; text-decoration:none; font-weight:600; font-size:0.95rem; border:none; cursor:pointer; }
-    .btn-wa { background:var(--green); color:#fff; }
+    .btn-wa { background:#087c45; color:#fff; gap:8px; }
+    .wa-flotante { position:fixed; bottom:calc(16px + env(safe-area-inset-bottom, 0px)); right:16px; z-index:100; border-radius:999px; box-shadow:0 4px 16px #0003; }
+    .btn-wa:hover { background:#066638; }
+    .btn-wa:focus-visible { outline:3px solid #0c6f86; outline-offset:3px; }
+    body { padding-bottom:76px; }
     .btn-maps { background:rgba(255,255,255,0.16); color:#fff; border:1px solid rgba(255,255,255,0.45); }
     main { max-width:740px; margin:0 auto; padding:18px 14px 40px; }
     .filtros { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
@@ -34,7 +38,7 @@
     <h1 id="titulo"></h1>
     <p id="subtitulo"></p>
     <div class="acciones">
-      <a id="btn-wa" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp Recepción</a>
+      <a id="btn-wa" class="btn btn-wa" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.5L3 21l1.5-4.8A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="M9 8c-2 0-1 4 1 6s6 3 6 1l-2-2-1 1c-2-1-3-2-3-3l1-1-2-2Z"/></svg> Contactar por WhatsApp</a>
       <a id="btn-maps" class="btn btn-maps" target="_blank" rel="noopener">Nuestra ubicación</a>
     </div>
   </header>
@@ -54,6 +58,8 @@
     </section>
   </main>
 
+  <a id="btn-wa-flotante" class="btn btn-wa wa-flotante" target="_blank" rel="noopener" aria-label="Contactar con recepción por WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.5L3 21l1.5-4.8A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="M9 8c-2 0-1 4 1 6s6 3 6 1l-2-2-1 1c-2-1-3-2-3-3l1-1-2-2Z"/></svg> WhatsApp</a>
+
   <footer>Guía digital del huésped · Lista para código QR</footer>
 
   <script>
@@ -64,6 +70,7 @@
       nombre: "Guía del Huésped · Montaña de León",
       subtitulo: "Nuestras rutas favoritas y sitios para comer cerca",
       whatsapp: "34600000000", // 34 + tu número de 9 cifras sin espacios
+      mensajeWhatsapp: "¡Hola! Os contacto desde la Guía del Huésped. Me gustaría hacer una consulta sobre mi estancia. ¿Podéis ayudarme? Gracias.",
       mapsNegocio: "https://maps.google.com/?q=Leon,Espana",
       wifi: "Red Wi-Fi: Invitados_CasaRural · Clave: Bienvenidos2026",
       elementos: [
@@ -114,7 +121,9 @@
     document.getElementById("titulo").textContent = DATOS_NEGOCIO.nombre;
     document.getElementById("subtitulo").textContent = DATOS_NEGOCIO.subtitulo;
     document.getElementById("wifi").textContent = DATOS_NEGOCIO.wifi;
-    document.getElementById("btn-wa").href = "https://wa.me/" + DATOS_NEGOCIO.whatsapp + "?text=" + encodeURIComponent("Hola, escribo desde la Guía QR:");
+    const enlaceWhatsapp = "https://wa.me/" + DATOS_NEGOCIO.whatsapp + "?text=" + encodeURIComponent(DATOS_NEGOCIO.mensajeWhatsapp);
+    document.getElementById("btn-wa").href = enlaceWhatsapp;
+    document.getElementById("btn-wa-flotante").href = enlaceWhatsapp;
     document.getElementById("btn-maps").href = DATOS_NEGOCIO.mapsNegocio;
 
     const lista = document.getElementById("lista");
